@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFF7E0;
+    --ink:#111111;
+    --pink:#FF3EA5;
+    --blue:#2F6FFF;
+    --yellow:#FFD400;
+    --green:#00C853;
+    --purple:#8C4DFF;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    background-image:
+      radial-gradient(circle, #00000012 1.5px, transparent 1.5px);
+    background-size:22px 22px;
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+
+  a{ color:inherit; }
+
+  .wrap{
+    max-width:900px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  h1,h2,h3{ font-family:'Archivo Black', sans-serif; text-transform:uppercase; }
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{
+    background:var(--ink);
+    color:var(--bg);
+    overflow:hidden;
+    white-space:nowrap;
+    border-bottom:4px solid var(--ink);
+    padding:10px 0;
+  }
+  .marquee-track{
+    display:inline-block;
+    padding-left:100%;
+    animation:scroll 18s linear infinite;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:0.08em;
+  }
+  .marquee-track span{ margin:0 22px; }
+  .marquee-track span.star{ color:var(--yellow); }
+  @keyframes scroll{
+    0%{ transform:translateX(0); }
+    100%{ transform:translateX(-100%); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track{ animation:none; padding-left:0; }
+  }
+
+  /* ---------- HERO / ID CARD ---------- */
+  header{ padding:50px 0 40px; }
+
+  .id-card{
+    background:#fff;
+    border:4px solid var(--ink);
+    border-radius:10px;
+    padding:30px;
+    box-shadow:10px 10px 0 var(--ink);
+    position:relative;
+    transform:rotate(-1deg);
+  }
+
+  .tape{
+    position:absolute;
+    top:-16px; left:40px;
+    width:90px; height:32px;
+    background:var(--yellow);
+    border:3px solid var(--ink);
+    transform:rotate(-4deg);
+  }
+
+  .id-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+
+  .eyebrow{
+    display:inline-block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.1em;
+    background:var(--green);
+    border:2px solid var(--ink);
+    padding:3px 10px;
+    border-radius:100px;
+  }
+
+  .name{
+    font-size:52px;
+    line-height:0.95;
+    margin-top:14px;
+    -webkit-text-stroke:2px var(--ink);
+    color:var(--yellow);
+  }
+
+  .tagline{
+    font-size:15px;
+    font-weight:500;
+    margin-top:10px;
+    max-width:44ch;
+  }
+
+  .roll-badge{
+    font-family:'JetBrains Mono', monospace;
+    background:var(--ink);
+    color:var(--bg);
+    border:3px solid var(--ink);
+    border-radius:8px;
+    padding:12px 16px;
+    text-align:center;
+    transform:rotate(3deg);
+  }
+  .roll-badge .rb-label{ font-size:10px; letter-spacing:0.1em; opacity:0.7; }
+  .roll-badge .rb-value{ font-size:17px; font-weight:700; margin-top:4px; }
+
+  .id-meta{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-top:24px;
+  }
+
+  .meta-chip{
+    border:3px solid var(--ink);
+    border-radius:8px;
+    padding:10px 12px;
+    background:var(--bg);
+  }
+  .meta-chip .m-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  .meta-chip .m-value{
+    font-weight:700;
+    font-size:15px;
+    margin-top:3px;
+  }
+  .meta-chip:nth-child(1){ background:#FFE1F2; }
+  .meta-chip:nth-child(2){ background:#E3ECFF; }
+  .meta-chip:nth-child(3){ background:#E4FFEC; }
+
+  .contact-row{
+    margin-top:20px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .contact-row a{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    font-weight:700;
+    text-decoration:none;
+    border:2px solid var(--ink);
+    border-radius:100px;
+    padding:6px 14px;
+    background:#fff;
+    box-shadow:3px 3px 0 var(--ink);
+    transition:transform .12s ease;
+  }
+  .contact-row a:hover{ transform:translate(-2px,-2px); }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding:50px 0; }
+
+  .sec-title{
+    display:inline-block;
+    font-size:30px;
+    background:var(--yellow);
+    border:4px solid var(--ink);
+    padding:6px 18px 10px;
+    box-shadow:6px 6px 0 var(--ink);
+    transform:rotate(-1deg);
+    margin-bottom:30px;
+  }
+  section:nth-of-type(2) .sec-title{ background:var(--pink); color:#fff; }
+  section:nth-of-type(3) .sec-title{ background:var(--blue); color:#fff; }
+  section:nth-of-type(4) .sec-title{ background:var(--green); }
+  section:nth-of-type(5) .sec-title{ background:var(--purple); color:#fff; }
+  section:nth-of-type(6) .sec-title{ background:var(--yellow); }
+
+  /* About */
+  .about-box{
+    background:#fff;
+    border:4px solid var(--ink);
+    border-radius:10px;
+    padding:24px;
+    box-shadow:8px 8px 0 var(--ink);
+    max-width:65ch;
+    font-weight:500;
+  }
+
+  /* Skills - sticker pills */
+  .pill-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .skill-pill{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;
+    font-size:14px;
+    padding:9px 16px;
+    border:3px solid var(--ink);
+    border-radius:100px;
+    background:#fff;
+    box-shadow:4px 4px 0 var(--ink);
+  }
+  .skill-pill:nth-child(3n+1){ background:var(--yellow); }
+  .skill-pill:nth-child(3n+2){ background:#FFE1F2; }
+  .skill-pill:nth-child(3n+3){ background:#E3ECFF; }
+
+  /* Projects */
+  .project-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+
+  .project-card{
+    background:#fff;
+    border:4px solid var(--ink);
+    border-radius:10px;
+    padding:20px;
+    box-shadow:7px 7px 0 var(--ink);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .project-card:hover{
+    transform:translate(-3px,-3px);
+    box-shadow:10px 10px 0 var(--ink);
+  }
+  .project-card h3{
+    font-size:16px;
+    margin-bottom:8px;
+  }
+  .project-card p{
+    font-size:13.5px;
+    font-weight:500;
+    color:#333;
+  }
+  .project-card .plink{
+    display:inline-block;
+    margin-top:12px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    font-weight:700;
+    text-decoration:none;
+    border-bottom:2px solid var(--ink);
+  }
+  .stack-row{
+    margin-top:12px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .stack-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10px;
+    font-weight:700;
+    background:var(--ink);
+    color:var(--bg);
+    padding:3px 8px;
+    border-radius:4px;
+  }
+
+  /* Achievements / Events */
+  .stamp-list{ list-style:none; display:flex; flex-direction:column; gap:14px; }
+  .stamp{
+    display:grid;
+    grid-template-columns:90px 1fr;
+    gap:16px;
+    background:#fff;
+    border:3px solid var(--ink);
+    border-radius:8px;
+    padding:14px 16px;
+    box-shadow:5px 5px 0 var(--ink);
+  }
+  .stamp .when{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;
+    font-size:12px;
+    background:var(--ink);
+    color:var(--bg);
+    border-radius:6px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:4px;
+  }
+  .stamp .title{ font-weight:700; font-size:15px; }
+  .stamp .desc{ font-size:13px; font-weight:500; color:#333; margin-top:2px; }
+
+  /* Certificates */
+  .cert-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  .cert{
+    background:#fff;
+    border:3px solid var(--ink);
+    border-radius:10px;
+    padding:16px;
+    box-shadow:6px 6px 0 var(--ink);
+    transform:rotate(-0.6deg);
+  }
+  .cert:nth-child(even){ transform:rotate(0.6deg); }
+  .cert .issuer{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    background:var(--yellow);
+    display:inline-block;
+    padding:2px 8px;
+    border:2px solid var(--ink);
+    border-radius:100px;
+  }
+  .cert .cert-title{ font-weight:700; font-size:14.5px; margin-top:8px; }
+  .cert .cert-date{ font-size:12px; font-weight:500; color:#555; margin-top:4px; }
+
+  footer{
+    padding:40px 0 60px;
+    text-align:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    font-weight:700;
+  }
+
+  @media (max-width:640px){
+    .name{ font-size:36px; }
+    .id-meta{ grid-template-columns:1fr; }
+    .project-grid{ grid-template-columns:1fr; }
+    .cert-grid{ grid-template-columns:1fr; }
+    .id-top{ flex-direction:column; }
+    .stamp{ grid-template-columns:70px 1fr; }
+  }
+
+  :focus-visible{ outline:3px solid var(--blue); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="star">★</span><span>CSE </span>
+    <span class="star">★</span><span>OPEN TO INTERNSHIPS</span>
+    <span class="star">★</span><span>BUILDS THINGS THAT BREAK (ON PURPOSE)</span>
+    <span class="star">★</span><span>CSE </span>
+    <span class="star">★</span><span>OPEN TO INTERNSHIPS</span>
+    <span class="star">★</span><span>BUILDS THINGS THAT BREAK (ON PURPOSE)</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header>
+    <div class="id-card">
+      <div class="tape"></div>
+      <div class="id-top">
+        <div>
+          <span class="eyebrow">Student Portfolio</span>
+          <div class="name">G Siddhatreya</div>
+          <p class="tagline">3rd-year CSE student who breaks things to understand them, then fixes them better. Into web dev, DSA, and whatever ships fastest.</p>
+        </div>
+        <div class="roll-badge">
+          <div class="rb-label">ROLL NO.</div>
+          <div class="rb-value">24R21A0526</div>
+        </div>
+      </div>
+
+      <div class="id-meta">
+        <div class="meta-chip">
+          <div class="m-label">College</div>
+          <div class="m-value">MLRIT</div>
+        </div>
+        <div class="meta-chip">
+          <div class="m-label">Branch</div>
+          <div class="m-value">Computer Science &amp; Engineering</div>
+        </div>
+        <div class="meta-chip">
+          <div class="m-label">Year</div>
+          <div class="m-value">3rd Year · 2026</div>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <a href="mailto:24r21a0526@mlrit.ac.in">EMAIL</a>
+        <a href="tel:+910000000000">CALL</a>
+        <a href="#" target="_blank" rel="noopener">LINKEDIN</a>
+        <a href="#" target="_blank" rel="noopener">GITHUB</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="sec-title">About</div>
+    <div class="about-box">
+      Currently pursuing at MLRIT [3rd year CSE] , I love solving Rubix Cube and analyse Cricket deeply
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-title">Skills</div>
+    <div class="pill-grid">
+      <span class="skill-pill">Python</span>
+      <span class="skill-pill">Java</span>
+      <span class="skill-pill">C++</span>
+      <span class="skill-pill">SQL</span>
+      <span class="skill-pill">HTML / CSS</span>
+      <span class="skill-pill">JavaScript</span>
+      <span class="skill-pill">React</span>
+      <span class="skill-pill">Node.js</span>
+      <span class="skill-pill">Git &amp; GitHub</span>
+      <span class="skill-pill">DSA</span>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-title">Projects</div>
+    <div class="project-grid">
+      <div class="project-card">
+        <h3>Project Name One</h3>
+        <p>One or two lines describing what the project does and the problem it solves.</p>
+        <div class="stack-row">
+          <span class="stack-tag">React</span>
+          <span class="stack-tag">Node.js</span>
+        </div>
+        <a class="plink" href="#" target="_blank" rel="noopener">VIEW PROJECT →</a>
+      </div>
+      <div class="project-card">
+        <h3>Project Name Two</h3>
+        <p>One or two lines describing what the project does and the problem it solves.</p>
+        <div class="stack-row">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Flask</span>
+        </div>
+        <a class="plink" href="#" target="_blank" rel="noopener">VIEW PROJECT →</a>
+      </div>
+      <div class="project-card">
+        <h3>Project Name Three</h3>
+        <p>One or two lines describing what the project does and the problem it solves.</p>
+        <div class="stack-row">
+          <span class="stack-tag">Java</span>
+          <span class="stack-tag">MySQL</span>
+        </div>
+        <a class="plink" href="#" target="_blank" rel="noopener">VIEW PROJECT →</a>
+      </div>
+      <div class="project-card">
+        <h3>Project Name Four</h3>
+        <p>One or two lines describing what the project does and the problem it solves.</p>
+        <div class="stack-row">
+          <span class="stack-tag">C++</span>
+          <span class="stack-tag">DSA</span>
+        </div>
+        <a class="plink" href="#" target="_blank" rel="noopener">VIEW PROJECT →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="sec-title">Achievements</div>
+    <ul class="stamp-list">
+      <li class="stamp">
+        <div class="when">2026</div>
+        <div>
+          <div class="title">Achievement title, e.g. Winner — College Hackathon</div>
+          <div class="desc">One line of context: what it was for, and the scale of the event.</div>
+        </div>
+      </li>
+      <li class="stamp">
+        <div class="when">2025</div>
+        <div>
+          <div class="title">Achievement title</div>
+          <div class="desc">One line of context.</div>
+        </div>
+      </li>
+      <li class="stamp">
+        <div class="when">2025</div>
+        <div>
+          <div class="title">Achievement title</div>
+          <div class="desc">One line of context.</div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="certificates">
+    <div class="sec-title">Certificates</div>
+    <div class="cert-grid">
+      <div class="cert">
+        <span class="issuer">FUSION</span>
+        <div class="cert-title">AUTO CAD</div>
+        <div class="cert-date">Issued Jan 2025</div>
+      </div>
+      <div class="cert">
+        <span class="issuer">NPTEL</span>
+        <div class="cert-title">Cloud Computing</div>
+        <div class="cert-date">Issued May 2026</div>
+      </div>
+      <div class="cert">
+        <span class="issuer">Udemy</span>
+        <div class="cert-title">Certificate Name</div>
+        <div class="cert-date">Issued Aug 2025</div>
+      </div>
+      <div class="cert">
+        <span class="issuer">AWS</span>
+        <div class="cert-title">Certificate Name</div>
+        <div class="cert-date">Issued Jun 2025</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="events">
+    <div class="sec-title">Events</div>
+    <ul class="stamp-list">
+      <li class="stamp">
+        <div class="when">MAR '26</div>
+        <div>
+          <div class="title">Event name, e.g. National Level Tech Symposium</div>
+          <div class="desc">Your role — participant, speaker, volunteer — and what the event covered.</div>
+        </div>
+      </li>
+      <li class="stamp">
+        <div class="when">OCT '25</div>
+        <div>
+          <div class="title">Event name</div>
+          <div class="desc">Your role and what the event covered.</div>
+        </div>
+      </li>
+      <li class="stamp">
+        <div class="when">JUL '25</div>
+        <div>
+          <div class="title">Event name</div>
+          <div class="desc">Your role and what the event covered.</div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    MADE BY G Siddhatreya ·  CSE  · AUG 2026
+  </footer>
+
+</div>
+
+</body>
+</html>
